@@ -1,0 +1,243 @@
+/*
+Betsegaw Events - Single-file React component (Tailwind CSS required)
+
+Usage:
+- Create a React app (CRA, Vite, Next.js page) and install Tailwind CSS.
+- Paste this component into a file (e.g. src/App.jsx) and import it into your app.
+- Tailwind must be configured in the project for styling to render correctly.
+
+Features included:
+- Hero section with CTA
+- About section
+- Services cards
+- Portfolio gallery (placeholder images from Unsplash)
+- Testimonials slider (simple)
+- Contact form (mailto fallback) + Google Maps iframe placeholder
+- Instagram link and social icons
+- Responsive layout and accessible markup
+
+Customize colors, images, and copy to match your brand.
+*/
+
+import React, { useState } from "react";
+
+export default function BetsegawEventsWebsite() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const services = [
+    {
+      title: "Full Planning",
+      desc: "From concept to execution: vendor management, timeline, and design oversight.",
+      price: "Custom Quote",
+    },
+    {
+      title: "Partial Planning",
+      desc: "Support during critical planning phases — perfect for busy couples.",
+      price: "Custom Quote",
+    },
+    {
+      title: "Day-of Coordination",
+      desc: "Flawless execution so you can be fully present on your wedding day.",
+      price: "From $1,200",
+    },
+    {
+      title: "Cultural Wedding Consulting",
+      desc: "Specialty in Habesha (Ethiopian & Eritrean) wedding traditions and ceremonies.",
+      price: "Custom Quote",
+    },
+  ];
+
+  const portfolio = [
+    "https://images.unsplash.com/photo-1514996937319-344454492b37?w=1200&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1520229542900-0f24b2d70648?w=1200&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?w=1200&q=80&auto=format&fit=crop",
+  ];
+
+  function handleChange(e) {
+    setForm((s) => ({ ...s, [e.target.name]: e.target.value }));
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    // Simple mailto fallback so users can get your message without a backend
+    const subject = encodeURIComponent("Wedding inquiry from " + form.name);
+    const body = encodeURIComponent(form.message + "\n\nContact email: " + form.email);
+    const mailto = `mailto:hello@betsegawevents.com?subject=${subject}&body=${body}`;
+    window.location.href = mailto;
+    setSent(true);
+  }
+
+  return (
+    <div className="min-h-screen bg-cream-50 text-gray-900 font-sans">
+      <header className="bg-white/80 backdrop-blur sticky top-0 z-40 shadow-sm">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-yellow-400 flex items-center justify-center text-white font-semibold">BE</div>
+            <div>
+              <h1 className="text-lg font-serif">Betsegaw Events</h1>
+              <p className="text-xs text-gray-500">Elegant cultural wedding planning</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex gap-6 items-center text-sm">
+            <a href="#about" className="hover:underline">About</a>
+            <a href="#services" className="hover:underline">Services</a>
+            <a href="#portfolio" className="hover:underline">Portfolio</a>
+            <a href="#contact" className="hover:underline">Contact</a>
+            <a href="https://instagram.com/betsegaw_events" target="_blank" rel="noreferrer" className="px-4 py-2 border rounded-full text-sm">@betsegaw_events</a>
+          </nav>
+          <button className="md:hidden p-2 rounded bg-gray-100">Menu</button>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        {/* HERO */}
+        <section className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p className="text-sm uppercase text-rose-600 tracking-wide">Betsegaw Events</p>
+            <h2 className="mt-4 text-4xl md:text-5xl font-serif leading-tight">Elegant weddings rooted in culture and care</h2>
+            <p className="mt-4 text-gray-700">We design unforgettable weddings with attention to tradition, thoughtful details, and smooth execution. Specializing in Habesha ceremonies — we blend cultural richness with modern elegance.</p>
+
+            <div className="mt-6 flex flex-wrap gap-4">
+              <a href="#contact" className="inline-block px-6 py-3 bg-rose-600 text-white rounded-lg shadow">Book a Consultation</a>
+              <a href="#portfolio" className="inline-block px-6 py-3 border rounded-lg">View Portfolio</a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-4">
+              <div className="text-sm">
+                <p className="text-gray-500">Based in</p>
+                <p className="font-medium">San Diego, CA & Seattle, WA</p>
+              </div>
+              <div className="text-sm">
+                <p className="text-gray-500">Contact</p>
+                <p className="font-medium">hello@betsegawevents.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-xl overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80&auto=format&fit=crop" alt="Wedding" className="w-full h-80 object-cover" />
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="mt-16 bg-white p-8 rounded-2xl shadow">
+          <div className="md:flex gap-8 items-center">
+            <div className="md:w-1/2">
+              <h3 className="text-2xl font-serif">About Betsegaw Events</h3>
+              <p className="mt-4 text-gray-700">Hi — I’m Feven, founder of Betsegaw Events. I started this business to help couples celebrate marriage with intention, honoring cultural rituals while creating a joyful, stress-free day. My team focuses on design, logistics, and vendor partnerships so you can focus on the memories.</p>
+
+              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-600">
+                <li>✓ Cultural wedding expertise</li>
+                <li>✓ Vendor negotiation</li>
+                <li>✓ Custom timelines & floorplans</li>
+                <li>✓ Day-of coordination</li>
+              </ul>
+            </div>
+
+            <div className="md:w-1/2 mt-6 md:mt-0">
+              <div className="grid grid-cols-2 gap-3">
+                <img className="rounded-lg h-44 w-full object-cover" src="https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?w=800&q=80&auto=format&fit=crop" alt="Event 1"/>
+                <img className="rounded-lg h-44 w-full object-cover" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80&auto=format&fit=crop" alt="Event 2"/>
+                <img className="rounded-lg h-44 w-full object-cover" src="https://images.unsplash.com/photo-1514996937319-344454492b37?w=800&q=80&auto=format&fit=crop" alt="Event 3"/>
+                <div className="rounded-lg bg-gradient-to-br from-yellow-50 to-rose-50 flex items-center justify-center text-sm text-gray-600">Start planning your cultural wedding with us.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" className="mt-12">
+          <h3 className="text-2xl font-serif">Services</h3>
+          <p className="text-gray-600 mt-2">Transparent, customizable packages designed to match your needs.</p>
+
+          <div className="mt-6 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((s) => (
+              <article key={s.title} className="p-5 bg-white rounded-xl shadow hover:shadow-md transition">
+                <h4 className="font-semibold">{s.title}</h4>
+                <p className="text-sm text-gray-600 mt-2">{s.desc}</p>
+                <p className="mt-4 font-medium">{s.price}</p>
+                <a href="#contact" className="mt-4 inline-block text-sm underline">Inquire</a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* PORTFOLIO */}
+        <section id="portfolio" className="mt-12">
+          <h3 className="text-2xl font-serif">Portfolio</h3>
+          <p className="text-gray-600 mt-2">A few highlights from recent events and styled shoots.</p>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {portfolio.map((src, i) => (
+              <div key={i} className="rounded-lg overflow-hidden shadow">
+                <img src={src} alt={`Portfolio ${i + 1}`} className="w-full h-56 object-cover"/>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* TESTIMONIALS */}
+        <section className="mt-12 bg-rose-50 p-8 rounded-2xl">
+          <h3 className="text-2xl font-serif">What couples say</h3>
+          <div className="mt-6 grid md:grid-cols-3 gap-4">
+            <blockquote className="p-4 bg-white rounded-lg shadow">"Feven made our cultural ceremony feel so intentional and beautiful. Everything ran smoothly." — A &amp; T</blockquote>
+            <blockquote className="p-4 bg-white rounded-lg shadow">"We couldn't have done it without Betsegaw. The details were perfect." — L &amp; M</blockquote>
+            <blockquote className="p-4 bg-white rounded-lg shadow">"Professional, kind, and deeply knowledgeable about traditions." — S &amp; R</blockquote>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="mt-12 bg-white p-8 rounded-2xl shadow">
+          <h3 className="text-2xl font-serif">Get in touch</h3>
+          <p className="text-gray-600 mt-2">Fill out the form or email hello@betsegawevents.com to start planning.</p>
+
+          <div className="mt-6 grid md:grid-cols-2 gap-6">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium">Name</label>
+                <input name="name" value={form.name} onChange={handleChange} required className="mt-1 block w-full rounded-md border-gray-200 shadow-sm p-2" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium">Email</label>
+                <input type="email" name="email" value={form.email} onChange={handleChange} required className="mt-1 block w-full rounded-md border-gray-200 shadow-sm p-2" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium">Message</label>
+                <textarea name="message" value={form.message} onChange={handleChange} rows={4} required className="mt-1 block w-full rounded-md border-gray-200 shadow-sm p-2" />
+              </div>
+              <div>
+                <button type="submit" className="px-5 py-3 bg-rose-600 text-white rounded-lg">Send message</button>
+                {sent && <span className="ml-3 text-sm text-green-600">Opening email client…</span>}
+              </div>
+            </form>
+
+            <div className="space-y-4">
+              <div className="bg-gradient-to-br from-yellow-50 to-rose-50 p-4 rounded-lg">
+                <h4 className="font-semibold">Consultation</h4>
+                <p className="text-sm text-gray-700 mt-2">Complimentary 20-minute consultation to discuss your vision and next steps.</p>
+                <p className="text-xs text-gray-500 mt-2">Available in-person (San Diego / Seattle) or virtual.</p>
+              </div>
+
+              <div className="rounded overflow-hidden">
+                <iframe title="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d..." className="w-full h-48 border-0" loading="lazy" />
+              </div>
+
+              <div className="text-sm text-gray-600">
+                <p>Follow us on Instagram:</p>
+                <a href="https://instagram.com/betsegaw_events" target="_blank" rel="noreferrer" className="inline-block mt-2 underline">@betsegaw_events</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer className="mt-12 text-center text-sm text-gray-500 pb-12">
+          <p>© {new Date().getFullYear()} Betsegaw Events — Elegant cultural wedding planning</p>
+        </footer>
+      </main>
+    </div>
+  );
+}
